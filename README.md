@@ -210,6 +210,11 @@ This was before restoration:
 This was after restoration:
 <img width="2512" height="1330" alt="Screenshot 2026-12-06 015424" src="https://github.com/user-attachments/assets/93936393-ab77-47b4-954f-9b909dc93084" />
 
+
+Proof of backup:
+<img width="2127" height="625" alt="Screenshot 2026-12-06 015657" src="https://github.com/user-attachments/assets/6102312c-b9b1-42d2-956a-5be3f7515a67" />
+
+
 These are the sources I used:
 Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
