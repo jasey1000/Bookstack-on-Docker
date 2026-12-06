@@ -155,4 +155,54 @@ This was my output: Default: deny (incoming), allow (outgoing), deny (routed)   
 
 44. Create a backup script by first opening the file:nano ~/backup-bookstack.sh
 
-45. 
+45. Then paste this:#!/usr/bin/env bash
+set -euo pipefail
+
+STACK_DIR="$HOME/bookstack"
+BACKUP_DIR="$HOME/backups"
+TIMESTAMP="$(date +%F_%H%M%S)"
+ARCHIVE="$BACKUP_DIR/bookstack-${TIMESTAMP}.tar.gz"
+
+mkdir -p "$BACKUP_DIR"
+cd "$STACK_DIR"
+docker compose stop
+sudo tar -czf "$ARCHIVE" -C /var/lib/docker/volumes bookstack_db_data bookstack_bookstack_config
+sudo chown "$USER:$USER" "$ARCHIVE"
+docker compose start
+ls -1t "$BACKUP_DIR"/bookstack-*.tar.gz | tail -n +8 | xargs -r rm -f
+echo "Backup complete: $ARCHIVE"
+
+46. Stops both containers to make sure they do not run off different data, and compresses the volumes into a .tar.gz file into ~/backups. It also restarts the containers and auto deletes any archives older than the 7 most recent ones.
+
+47. You can run this command to make the backup able to be executed on your path:chmod +x ~/backup-bookstack.sh
+
+48. Use this command to make 2 backups with some seconds in between: ~/backup-bookstack.sh
+sleep 4
+~/backup-bookstack.sh
+This is what it looks like on my end:✔ Container bookstack-bookstack-1 Stopped                                                         4.3s ✔ Container bookstack-db-1        Stopped                                                         0.2s[+] start 2/2                                                                                           ✔ Container bookstack-db-1        Healthy                                                        10.9s ✔ Container bookstack-bookstack-1 Started                                                         0.4sBackup complete: /home/student/backups/bookstack-2026-12-06_073542.tar.gz
+
+49.To list the backups do this:ls -lh ~/backups
+Here are mine:-rw-r--r-- 1 student student 3.3M Dec  6 07:35 bookstack-2026-12-06_073521.tar.gz                      -rw-r--r-- 1 student student 3.3M Dec  6 07:35 bookstack-2026-12-06_073542.tar.gz 
+50. 
+
+These are the sources I used:Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+
+Docker Compose File Reference: [https://docs.docker.com/reference/compose-file/](https://docs.docker.com/reference/compose-file/)
+
+Docker Packet Filtering and Firewalls (ufw bypass behavior): [https://docs.docker.com/engine/network/packet-filtering-firewalls/](https://docs.docker.com/engine/network/packet-filtering-firewalls/)
+
+LinuxServer.io BookStack Container Documentation: [https://docs.linuxserver.io/images/docker-bookstack/](https://docs.linuxserver.io/images/docker-bookstack/)
+
+LinuxServer.io BookStack Image Tags (Docker Hub): [https://hub.docker.com/r/linuxserver/bookstack/tags](https://hub.docker.com/r/linuxserver/bookstack/tags)
+
+BookStack Official Documentation: [https://www.bookstackapp.com/docs/](https://www.bookstackapp.com/docs/)
+
+MariaDB Official Docker Image & Healthcheck Docs: [https://hub.docker.com/_/mariadb](https://hub.docker.com/_/mariadb)
+
+Ubuntu 24.04 LTS Server Documentation — Firewall (ufw): [https://ubuntu.com/server/docs/how-to/security/firewalls/](https://ubuntu.com/server/docs/how-to/security/firewalls/)
+
+Ubuntu 24.04 LTS Server Documentation — Automatic Updates (unattended-upgrades): [https://ubuntu.com/server/docs/how-to/software/automatic-updates/](https://ubuntu.com/server/docs/how-to/software/automatic-updates/)
+
+OpenSSH sshd_config Manual (Include, KbdInteractiveAuthentication, first-match-wins): [https://man.openbsd.org/sshd_config](https://man.openbsd.org/sshd_config)
+
+Course Lecture Slides (CYB 3353, University of Tulsa): Project 2 Kickoff (FA26) and Docker Compose (FA26), referencing UNIX and Linux System Administration Handbook (ULSAH), Chapter 25.
