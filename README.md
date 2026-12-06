@@ -1,4 +1,4 @@
-# Bookstack-on-Docker
+# Bookstack-on-Docker For Ubuntu Server
 1. Had a lot of problems configuring the network for several cloned templates and the original server I had before. Just decided to stick with one server
 
 2. Spend hours trying to remember my ip but forget I already submitted it in the lab beforehand, and then I remembered to look and found it. After logging in and running the sudo reboot command it loaded all the upgrades on boot
@@ -14,4 +14,105 @@
 
 7. I then create a keyrings folder with permissions:sudo install -m 0755 -d /etc/apt/keyrings
 
-8.
+8. Then I download official GPG public signing key over HTTPS so my computer can verify docker packages into the keyring folder with -fS so it wouldnt write an exit code into the file but shows error if it fails: sudo curl -fS https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+Here is what it looks like because I unfortunately ran my powershell in adminstrator: sudo install -m -0755 -d /etc/apt/keyrings                                                         student@realone:~$ sudo curl -fS https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc           % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current                                                                        Dload  Upload   Total   Spent    Left  Speed                                         100  3817  100  3817    0     0  43161      0 --:--:-- --:--:-- --:--:-- 43375
+
+9. As a safeguard we will have this command to allow apt to inspect it for official repo signatures: sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+10. Tells the vm where to find the official packages and links it to the GPG key:echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable' | sudo tee /etc/apt/sources.list.d/docker.list
+
+11. Then finally install docker with these commands:sudo apt update -y
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+12. Now we will verify docker and enable auto-start on boot:sudo systemctl enable --now docker
+systemctl is-enabled docker
+sudo docker run --rm hello-world
+docker compose version
+sudo usermod -aG docker $USER
+Exit 
+13. then we make the directory for the bookstack project:  mkdir -p ~/bookstack && cd ~/bookstack
+
+14. Then we launch a temp container that will get removed once we get a key, make sure to save the the base64 key and the next commands key somewhere else quickly but you can exit nano anytime:docker run --rm --entrypoint /bin/bash lscr.io/linuxserver/bookstack:26.09.3 appkey
+This is my output:26.09.3: Pulling from linuxserver/bookstack                                                             c5a33eae1dfe: Pull complete                                                                             a1289cb1b2e1: Pull complete                                                                             f6a4c3e338ed: Pull complete                                                                             70f812ec3f05: Pull complete                                                                             6dd2c621127f: Pull complete                                                                             734d7249cdb1: Pull complete                                                                             9d54ebc61246: Pull complete                                                                             90c34420306b: Pull complete                                                                             d32c24e77f6b: Pull complete                                                                             1f3e1e7f5971: Pull complete                                                                             bdef9f2fae38: Pull complete                                                                             44136fa355b3: Download complete                                                                         17195f85737b: Download complete                                                                         fa97d9590e3e: Download complete                                                                         Digest: sha256:b78cfdc9035b4edc0195901fdf655591ddfce7245ebd5e282af5fdbef2fe1220                         Status: Downloaded newer image for lscr.io/linuxserver/bookstack:26.09.3                                base64:izBvv3eWX+2EMjPrS5ePNE1/v0SquTy105TkSgOfvBY=      
+15. Then make a database password with this command:openssl rand -hex 20
+
+16. Then open the .env file or environmental file so docker compose can get secrets outside of compose.yaml and store sensitive information:nano ~/bookstack/.env
+In it, paste this: TZ=America/Chicago
+APP_URL=http://[YOUR_IP_ADDRESS]
+APP_KEY=base64:PASTE_YOUR_APP_KEY_HERE
+DB_DATABASE=bookstackapp
+DB_USERNAME=bookstack
+DB_PASSWORD=PASTE_YOUR_HEX_PASSWORD_HERE
+
+17. To make sure no other accounts read or edit that important file other than owner use this command:chmod 600 ~/bookstack/.env
+
+
+18. Then launch compose.yaml in nano:nano ~/bookstack/compose.yaml
+
+19. Paste this block
+    :services:
+  db:
+    image: mariadb:12.3
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 5
+
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:26.09.3
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "6875:80"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: ${TZ}
+      APP_URL: ${APP_URL}
+      APP_KEY: ${APP_KEY}
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: ${DB_DATABASE}
+    volumes:
+      - bookstack_config:/config
+    networks:
+      - frontend
+      - backend
+
+volumes:
+  db_data:
+  bookstack_config:
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+
+21.Normally, I would start off with another command however I would like to explain this, it is a two-container BookStack stack with pinned image tags(which locks a build to an unchanging image version so nothing unexpected breaks it), an isolated internal database network, startup healthchecks, persistent named volumes(you probably know but it will not delete the data even if the container has critical issues stopping it), and an automatic restart.
+
+22. For this command, it is used to make sure compose.yaml and .env is verified without printing credentials:docker compose config --quiet
+
+23. Then run this command pull the pinned images,to create frontend/backend networks, create named volumes, and start both containers in backround: docker compose up -d
+
+24. Then to open it on the browser paste this address:http://[YOUR_IP_ADDRESS]
+
+25. Login with admin@admin.com with password as the password, then go to my account to change both your username and password.
+
+26. Then reboot to test the docker and bookstack containers work as intended:sudo reboot
+
+27. After ssh back into the vm, 
