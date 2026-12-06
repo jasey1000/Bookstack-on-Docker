@@ -203,6 +203,12 @@ heres my output: /home/student/backups/bookstack-2026-12-06_074421.tar.gz
 Heres my output: NAME                    IMAGE                                   COMMAND                  SERVICE     CREATED         STATUS                    PORTS                                                          bookstack-bookstack-1   lscr.io/linuxserver/bookstack:26.09.3   "/init"                  bookstack   3 minutes ago   Up 36 seconds             443/tcp, 0.0.0.0:6875->80/tcp, [::]:6875->80/tcp               bookstack-db-1          mariadb:12.3                            "docker-entrypoint.s…"   db          3 minutes ago   Up 57 seconds (healthy)   3306/tcp                                                      
 
 
+This was before restoration:
+<img width="2502" height="1163" alt="Screenshot 2026-12-06 014337" src="https://github.com/user-attachments/assets/049f8012-b7c8-4f8b-aa87-cdf37149a120" />
+
+
+This was after restoration:
+<img width="2512" height="1330" alt="Screenshot 2026-12-06 015424" src="https://github.com/user-attachments/assets/93936393-ab77-47b4-954f-9b909dc93084" />
 
 These are the sources I used:
 Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
