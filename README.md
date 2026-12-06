@@ -183,9 +183,16 @@ This is what it looks like on my end:✔ Container bookstack-bookstack-1 Stopped
 
 49.To list the backups do this:ls -lh ~/backups
 Here are mine:-rw-r--r-- 1 student student 3.3M Dec  6 07:35 bookstack-2026-12-06_073521.tar.gz                      -rw-r--r-- 1 student student 3.3M Dec  6 07:35 bookstack-2026-12-06_073542.tar.gz 
-50. 
 
-These are the sources I used:Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+50. Then we will simulate losing everything with this command:cd ~/bookstack && docker compose down -v
+
+51. Confirm deleted volumes: docker volume ls
+Heres my output: DRIVER    VOLUME NAME
+
+52.
+
+These are the sources I used:
+Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
 
 Docker Compose File Reference: [https://docs.docker.com/reference/compose-file/](https://docs.docker.com/reference/compose-file/)
 
