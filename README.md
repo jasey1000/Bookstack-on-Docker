@@ -115,4 +115,17 @@ networks:
 
 26. Then reboot to test the docker and bookstack containers work as intended:sudo reboot
 
-27. After ssh back into the vm, 
+27. After ssh back into the vm, use this command to go into bookstack directory and check containers: cd ~/bookstack && docker compose ps
+
+28. Then use this command to search for password authentication settings:sudo grep -rn "PasswordAuthentication" /etc/ssh/sshd_config /etc/ssh/sshd_config.d/
+
+29.  Use this command to disable both password and challenge response password prompts:printf "PasswordAuthentication no\nKbdInteractiveAuthentication no\n" | sudo tee /etc/ssh/sshd_config.d/01-key-only.conf
+My output:PasswordAuthentication no                                                                              KbdInteractiveAuthentication no
+
+30. This command checks the ssh authentication files for any syntax errors:sudo sshd -t
+Will be normal if it displays nothing.
+
+31. This command shows what effective options are left:sudo sshd -T | grep passwordauthentication
+
+32. Then finally try to log in without any ssh keys: ssh -o PubkeyAuthentication=no student@10.30.55.20
+Here is my output:student@10.30.55.20: Permission denied (publickey)
