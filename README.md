@@ -134,6 +134,17 @@ Here is my output:student@10.30.55.20: Permission denied (publickey)
 
 34. We are doing opposite for outgoing traffic:sudo ufw default allow outgoing
 
-35. After enabling  the firewall we will want to keep its connection from our ssh with this command:sudo ufw allow 22/tcp
+35. After enabling  the firewall we will want to keep its connection from our ssh with this command through port 22 inbound:sudo ufw allow 22/tcp
 
-36. 
+36. For this port, we will enable it for the sake of the firewall being able to connect to bookstacks web interface:sudo ufw allow 6875/tcp
+
+37. Now enable the firewall on reboot: sudo ufw enable
+
+38. to see status of firewall in short form use this command:sudo ufw status verbose
+This was my output: Default: deny (incoming), allow (outgoing), deny (routed)                                              New profiles: skip                                                                                                                                                                                            To                         Action      From                                                            --                         ------      ----                                                            22/tcp                     ALLOW IN    Anywhere                                                        6875/tcp                   ALLOW IN    Anywhere                                                        22/tcp (v6)                ALLOW IN    Anywhere (v6)                                                   6875/tcp (v6)              ALLOW IN    Anywhere (v6)
+
+39. Use this command to install ubuntu's unintended-upgrades package to auto download security patches:sudo apt install -y unattended-upgrades
+
+40. Use this command to fix anything related to the system itself and to make sure every setup prompt gives you a choice(press yes):sudo dpkg-reconfigure -plow unattended-upgrades
+
+41. 
