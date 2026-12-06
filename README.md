@@ -222,17 +222,17 @@ Docker Compose File Reference: [https://docs.docker.com/reference/compose-file/]
 
 Docker Packet Filtering and Firewalls (ufw bypass behavior): [https://docs.docker.com/engine/network/packet-filtering-firewalls/](https://docs.docker.com/engine/network/packet-filtering-firewalls/)
 
-LinuxServer.io BookStack Container Documentation: [https://docs.linuxserver.io/images/docker-bookstack/](https://docs.linuxserver.io/images/docker-bookstack/)
+LinuxServer.io BookStack Container Documentation: (https://docs.linuxserver.io/images/docker-bookstack/)
 
-LinuxServer.io BookStack Image Tags (Docker Hub): [https://hub.docker.com/r/linuxserver/bookstack/tags](https://hub.docker.com/r/linuxserver/bookstack/tags)
+LinuxServer.io BookStack Image Tags (Docker Hub): (https://hub.docker.com/r/linuxserver/bookstack/tags)
 
-BookStack Official Documentation: [https://www.bookstackapp.com/docs/](https://www.bookstackapp.com/docs/)
+BookStack Official Documentation: (https://www.bookstackapp.com/docs/)
 
-MariaDB Official Docker Image & Healthcheck Docs: [https://hub.docker.com/_/mariadb](https://hub.docker.com/_/mariadb)
+MariaDB Official Docker Image & Healthcheck Docs: (https://hub.docker.com/_/mariadb)
 
-Ubuntu 24.04 LTS Server Documentation — Firewall (ufw): [https://ubuntu.com/server/docs/how-to/security/firewalls/](https://ubuntu.com/server/docs/how-to/security/firewalls/)
+Ubuntu 24.04 LTS Server Documentation — Firewall (ufw): (https://ubuntu.com/server/docs/how-to/security/firewalls/)
 
-Ubuntu 24.04 LTS Server Documentation — Automatic Updates (unattended-upgrades): [https://ubuntu.com/server/docs/how-to/software/automatic-updates/](https://ubuntu.com/server/docs/how-to/software/automatic-updates/)
+Ubuntu 24.04 LTS Server Documentation — Automatic Updates (unattended-upgrades): (https://ubuntu.com/server/docs/how-to/software/automatic-updates/)
 
 OpenSSH sshd_config Manual (Include, KbdInteractiveAuthentication, first-match-wins): [https://man.openbsd.org/sshd_config](https://man.openbsd.org/sshd_config)
 
