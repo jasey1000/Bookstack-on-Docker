@@ -147,4 +147,12 @@ This was my output: Default: deny (incoming), allow (outgoing), deny (routed)   
 
 40. Use this command to fix anything related to the system itself and to make sure every setup prompt gives you a choice(press yes):sudo dpkg-reconfigure -plow unattended-upgrades
 
-41. 
+41. To make sure you can control the schedule of auto downloads, use this command:cat /etc/apt/apt.conf.d/20auto-upgrades
+
+42. Simulates a hypothetical update run showing what is tested and what packages could be updated:sudo unattended-upgrade --dry-run --debug | tail -n 20
+
+43. For this final stretch, list all docker volumes with this command:docker volume ls
+
+44. Create a backup script by first opening the file:nano ~/backup-bookstack.sh
+
+45. 
