@@ -189,7 +189,20 @@ Here are mine:-rw-r--r-- 1 student student 3.3M Dec  6 07:35 bookstack-2026-12-0
 51. Confirm deleted volumes: docker volume ls
 Heres my output: DRIVER    VOLUME NAME
 
-52.
+52. This command will rebuild the containers, networks and volumes without resuming them:docker compose up --no-start
+Heres my output:Network bookstack_backend         Created                                                       0.1s ✔ Network bookstack_frontend        Created                                                       0.1s ✔ Volume bookstack_bookstack_config Created                                                       0.0s ✔ Volume bookstack_db_data          Created                                                       0.0s ✔ Container bookstack-db-1          Created                                                       0.1s ✔ Container bookstack-bookstack-1   Created
+
+53. This command restores the path to the latest tar archive:LATEST=$(ls -1t ~/backups/bookstack-*.tar.gz | head -n 1)
+
+54. Verify the file too:echo "Restoring from: $LATEST"
+heres my output: /home/student/backups/bookstack-2026-12-06_074421.tar.gz
+
+55. Then start the docker again with: docker compose start
+
+56. List db and bookstack to see how healthy it is:docker compose ps
+Heres my output: NAME                    IMAGE                                   COMMAND                  SERVICE     CREATED         STATUS                    PORTS                                                          bookstack-bookstack-1   lscr.io/linuxserver/bookstack:26.09.3   "/init"                  bookstack   3 minutes ago   Up 36 seconds             443/tcp, 0.0.0.0:6875->80/tcp, [::]:6875->80/tcp               bookstack-db-1          mariadb:12.3                            "docker-entrypoint.s…"   db          3 minutes ago   Up 57 seconds (healthy)   3306/tcp                                                      
+
+
 
 These are the sources I used:
 Docker Engine on Ubuntu (Official Installation Guide): [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
