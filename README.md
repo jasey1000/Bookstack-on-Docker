@@ -129,3 +129,11 @@ Will be normal if it displays nothing.
 
 32. Then finally try to log in without any ssh keys: ssh -o PubkeyAuthentication=no student@10.30.55.20
 Here is my output:student@10.30.55.20: Permission denied (publickey)
+
+33. We are going to implement a firewall that blocks all inbound traffic unless explicitly allowed:sudo ufw default deny incoming
+
+34. We are doing opposite for outgoing traffic:sudo ufw default allow outgoing
+
+35. After enabling  the firewall we will want to keep its connection from our ssh with this command:sudo ufw allow 22/tcp
+
+36. 
